@@ -303,9 +303,11 @@ function buildPage(template, category, item, slug, rows) {
   );
 
   // The article carries this page's <h1>, so drop the hero's screen-reader one.
+  // The article carries this page's <h1>, so the hero's screen-reader heading
+  // becomes a plain div. The id stays: the hero letter animation reads #name.
   html = html.replace(
     /<h1 id="name" class="sr-only">Mithun Sidhaarth<\/h1>/,
-    `<!-- this page's h1 is in the article below -->`
+    `<div id="name" class="sr-only">Mithun Sidhaarth</div>`
   );
 
   // The crawlable body, above the site index.
