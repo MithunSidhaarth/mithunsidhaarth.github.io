@@ -4,7 +4,7 @@
 <meta charset="UTF-8">
 <title>OutreachOS — Mithun Sidhaarth</title>
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
-<meta name="description" content="A self-hosted CRM for founder and internship outreach, with Gmail-native sending, AI-personalized drafts, contact discovery, reply classification, and cooldown-aware pacing.">
+<meta name="description" content="A self-hosted CRM for founder and internship outreach, with Gmail-native sending, AI-personalized drafts, contact discovery, reply classification, and…">
 <link rel="canonical" href="https://mithunsidhaarth.in/projects/outreachos/">
 <meta name="robots" content="index, follow">
 <meta name="author" content="Mithun Sidhaarth">
@@ -13,15 +13,17 @@
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <meta property="og:type" content="website">
 <meta property="og:title" content="OutreachOS — Mithun Sidhaarth">
-<meta property="og:description" content="A self-hosted CRM for founder and internship outreach, with Gmail-native sending, AI-personalized drafts, contact discovery, reply classification, and cooldown-aware pacing.">
+<meta property="og:description" content="A self-hosted CRM for founder and internship outreach, with Gmail-native sending, AI-personalized drafts, contact discovery, reply classification, and…">
 <meta property="og:url" content="https://mithunsidhaarth.in/projects/outreachos/">
 <meta property="og:image" content="https://mithunsidhaarth.in/assets/og/projects-outreachos.jpg">
 <meta property="og:image:width" content="1200">
 <meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="OutreachOS — project by Mithun Sidhaarth">
 <meta name="twitter:card" content="summary_large_image">
 <meta name="twitter:title" content="OutreachOS — Mithun Sidhaarth">
-<meta name="twitter:description" content="A self-hosted CRM for founder and internship outreach, with Gmail-native sending, AI-personalized drafts, contact discovery, reply classification, and cooldown-aware pacing.">
+<meta name="twitter:description" content="A self-hosted CRM for founder and internship outreach, with Gmail-native sending, AI-personalized drafts, contact discovery, reply classification, and…">
 <meta name="twitter:image" content="https://mithunsidhaarth.in/assets/og/projects-outreachos.jpg">
+<meta name="twitter:image:alt" content="Mithun Sidhaarth — AI/ML engineer and full-stack developer in Bengaluru">
 <link rel="icon" type="image/x-icon" href="/favicon.ico">
 <link rel="icon" type="image/png" sizes="32x32" href="/favicon-32.png">
 <link rel="icon" type="image/png" sizes="16x16" href="/favicon-16.png">
@@ -39,6 +41,7 @@
     "name": "Mithun Sidhaarth",
     "url": "https://mithunsidhaarth.in"
   },
+  "keywords": "Self-hosted CRM, Gmail, AI drafts",
   "sameAs": [
     "https://outreach.de5.net"
   ]
@@ -1060,6 +1063,30 @@ html.lenis, html.lenis body { height: auto; }
   #intro-hint { bottom: 150px; }
   .site-foot { flex-direction: column; align-items: center; text-align: center; gap: 10px; }
 }
+
+/* ---- Static route pages + site index (readable without JS) ---- */
+.route-page{max-width:860px;margin:0 auto;padding:132px 24px 48px;position:relative;z-index:2;color:var(--text)}
+.route-page .rp-crumb{font:500 .7rem var(--term-font);letter-spacing:.16em;text-transform:uppercase;color:var(--muted);margin-bottom:20px}
+.route-page .rp-crumb a{color:var(--muted);text-decoration:none}
+.route-page .rp-crumb a:hover{color:var(--hacker-red)}
+.route-page h1{font-size:clamp(2.1rem,5.2vw,3.6rem);line-height:.98;letter-spacing:-.03em;margin:0 0 20px}
+.route-page .rp-lede{color:var(--muted);font-size:1.02rem;line-height:1.68;max-width:70ch;margin:0 0 20px}
+.route-page .rp-meta{font:500 .76rem var(--term-font);letter-spacing:.09em;text-transform:uppercase;color:var(--muted);margin:0 0 16px}
+.route-page .rp-meta b{color:var(--text);font-weight:600}
+.route-page .rp-links{font:500 .82rem var(--term-font);letter-spacing:.05em;display:flex;gap:20px;flex-wrap:wrap;margin:0 0 36px}
+.route-page .rp-links a{color:var(--hacker-red);text-decoration:none;border-bottom:1px solid rgba(208,0,0,.35);padding-bottom:2px}
+.route-page h2{font:600 1.02rem var(--text-font,inherit);letter-spacing:-.01em;margin:0 0 12px}
+.route-page .rp-more{list-style:none;padding:0;margin:0 0 34px;display:grid;gap:9px}
+.route-page .rp-more a{color:var(--muted);text-decoration:none;font:500 .9rem var(--term-font)}
+.route-page .rp-more a:hover{color:var(--text)}
+.route-page .rp-author{color:var(--muted);font-size:.92rem;line-height:1.65;border-top:1px solid rgba(125,125,125,.18);padding-top:20px;max-width:70ch}
+.route-page .rp-author a{color:var(--text);text-decoration:none;border-bottom:1px solid rgba(208,0,0,.35)}
+.site-index{border-top:1px solid rgba(125,125,125,.18);max-width:1100px;margin:0 auto;padding:46px 24px 64px;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:32px;position:relative;z-index:2}
+.site-index h2{font:700 .66rem var(--term-font);letter-spacing:.18em;text-transform:uppercase;color:var(--muted);margin:0 0 14px}
+.site-index ul{list-style:none;margin:0;padding:0;display:grid;gap:8px}
+.site-index a{color:var(--muted);text-decoration:none;font:500 .82rem var(--term-font);letter-spacing:.02em}
+.site-index a:hover{color:var(--hacker-red)}
+@media (max-width:760px){.site-index{grid-template-columns:1fr;gap:26px}.route-page{padding-top:104px}}
 </style>
 <script>window.__ROUTE__ = {category:"projects", slug:"outreachos"};</script>
 </head>
@@ -1149,7 +1176,7 @@ html.lenis, html.lenis body { height: auto; }
 </header>
 <section id="hero" class="ascii-hero">
   <canvas id="ascii" aria-hidden="true"></canvas>
-  <h1 id="name" class="sr-only">Mithun Sidhaarth</h1>
+  <!-- this page's h1 is in the article below -->
   <nav class="desk-icons" aria-label="Desktop">
     <a class="desk-icon" href="#work"><span class="di-num">01</span><span class="di-glyph folder" aria-hidden="true"></span><span class="di-label">work/</span></a>
     <a class="desk-icon" href="#claude"><span class="di-num">02</span><span class="di-glyph folder" aria-hidden="true"></span><span class="di-label">claude/</span></a>
@@ -1279,6 +1306,41 @@ html.lenis, html.lenis body { height: auto; }
     <footer class="site-foot"><span>&copy; 2026 Mithun Sidhaarth</span><span>Built by hand as MithunOS</span><span>Bengaluru, IN &nbsp;<span id="foot-clock"></span> IST</span></footer>
   </section>
 </main>
+<article class="route-page">
+  <nav class="rp-crumb" aria-label="Breadcrumb"><a href="/">Home</a> / <a href="/#projects">Projects</a></nav>
+  <h1>OutreachOS</h1>
+  <p class="rp-lede">A self-hosted CRM for founder and internship outreach, with Gmail-native sending, AI-personalized drafts, contact discovery, reply classification, and cooldown-aware pacing.</p>
+  <p class="rp-meta"><b>Built with</b> Self-hosted CRM · Gmail · AI drafts</p>
+  <p class="rp-links"><a href="https://outreach.de5.net" rel="noopener">Visit the live site ↗</a></p>
+  <h2>More projects</h2>
+  <ul class="rp-more">
+    <li><a href="/projects/neuraspace/">NeuraSpace</a></li>
+    <li><a href="/projects/nirvah/">Nirvah</a></li>
+    <li><a href="/projects/portfolio-console/">Portfolio Console</a></li>
+    <li><a href="/projects/aeris/">Aeris</a></li>
+    <li><a href="/projects/ravel/">Ravel</a></li>
+    <li><a href="/projects/cue/">Cue</a></li>
+    <li><a href="/projects/provenant/">Provenant</a></li>
+    <li><a href="/projects/adyu/">Adyu</a></li>
+  </ul>
+  <p class="rp-author">Mithun Sidhaarth is an AI/ML engineering student at BMS College of Engineering in Bengaluru who designs and ships AI-powered products end to end. <a href="/">More about him →</a></p>
+</article>
+<nav class="site-index" aria-label="All pages">
+<!-- INDEX:START -->
+<div class="si-col">
+  <h2>Projects</h2>
+  <ul><li><a href="/projects/neuraspace/">NeuraSpace</a></li><li><a href="/projects/nirvah/">Nirvah</a></li><li><a href="/projects/portfolio-console/">Portfolio Console</a></li><li><a href="/projects/aeris/">Aeris</a></li><li><a href="/projects/outreachos/">OutreachOS</a></li><li><a href="/projects/ravel/">Ravel</a></li><li><a href="/projects/cue/">Cue</a></li><li><a href="/projects/provenant/">Provenant</a></li><li><a href="/projects/adyu/">Adyu</a></li></ul>
+</div>
+<div class="si-col">
+  <h2>Writing</h2>
+  <ul><li><a href="/blogs/entry-15-7-2026/">entry - 15/7/2026</a></li><li><a href="/blogs/before-i-forgive-god-part-i/">before i forgive god (part I)</a></li><li><a href="/blogs/i-thought-i-had-more-time/">i thought i had more time..</a></li><li><a href="/blogs/did-i-love-her-once-before/">Did I Love Her Once Before ?</a></li><li><a href="/blogs/god-tobacco-and-ash/">God, Tobacco and Ash</a></li><li><a href="/blogs/just-one-more-day/">Just One More Day...</a></li><li><a href="/blogs/push-me-to-the-sidewalk/">Push Me To The Sidewalk</a></li><li><a href="/blogs/what-if-god-is-forgetting-us/">What If God Is Forgetting Us?</a></li><li><a href="/blogs/on-lighthouses/">On Lighthouses.</a></li><li><a href="/blogs/the-bus-never-came-again/">The Bus Never Came Again</a></li><li><a href="/blogs/fed-on-time/">Fed On Time</a></li><li><a href="/blogs/grief-is-just-perfume/">Grief Is Just Perfume</a></li><li><a href="/blogs/after-becoming-everyone/">after becoming everyone</a></li><li><a href="/research/a-survey-of-malware-detection-using-deep-learning/">A Survey of Malware Detection Using Deep Learning</a></li></ul>
+</div>
+<div class="si-col">
+  <h2>Elsewhere</h2>
+  <ul><li><a href="/">Home</a></li><li><a href="/resume.pdf">Resume</a></li><li><a href="https://github.com/MithunSidhaarth" rel="noopener">GitHub</a></li><li><a href="https://www.linkedin.com/in/mithunsidhaarth/" rel="noopener">LinkedIn</a></li><li><a href="https://mithunsidhaarth.substack.com" rel="noopener">Substack</a></li><li><a href="https://hashnode.com/@mithunsidhaarth" rel="noopener">Hashnode</a></li><li><a href="mailto:mithunsidhaartham@gmail.com">Email</a></li></ul>
+</div>
+<!-- INDEX:END -->
+</nav>
 <script src="https://cdnjs.cloudflare.com/ajax/libs/animejs/3.2.2/anime.min.js"></script>
 <script src="https://cdn.jsdelivr.net/npm/lenis@1.3.4/dist/lenis.min.js"></script>
 <script>
