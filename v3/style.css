@@ -29,7 +29,8 @@ body.boot #bar{opacity:0!important}
 .list:has(.sel) li:not(.sel)>*{opacity:.62}
 .hits button{position:absolute;cursor:pointer}
 
-#projects .list{display:grid;grid-template-columns:auto auto;column-gap:clamp(34px,3.4vw,64px);justify-items:end}#projects .list small{display:none}
+#projects .list{display:grid;grid-template-columns:auto auto;column-gap:clamp(34px,3.4vw,64px);justify-items:end}#projects .list small,.list.two small{display:none}
+#products .list.two{display:grid;grid-template-columns:auto auto;column-gap:clamp(34px,3.4vw,64px);justify-items:end}#products .list.many,#projects .list.many{grid-template-columns:auto auto auto}.list.many a{font-size:clamp(17px,1.35vw,22px);min-height:38px}.shot{display:block;border-radius:10px;overflow:hidden;box-shadow:0 30px 80px rgba(0,0,0,.6)}.shot img{display:block;width:100%;height:auto}
 /* writings flank the monolith */
 #writings .cap{bottom:auto;top:clamp(18px,3vw,40px)}#writings .cap h2{font-size:clamp(40px,4.2vw,72px)}#writings .sub{min-height:0}#writings::after{background:radial-gradient(60% 60% at 8% 72%,rgba(0,0,0,.6),transparent),radial-gradient(60% 60% at 92% 72%,rgba(0,0,0,.6),transparent)}
 #writings .left{left:var(--pad);right:auto;text-align:left;align-items:flex-start}#writings .left li.sel>*{transform:translateX(20px)}#writings .left li::after{right:auto;left:0}

@@ -62,7 +62,7 @@ vec2 tallQ(vec2 p){return(p-vec2(.10,-.55))/vec2(.80,2.5);}
 float tallA(vec2 p){return uEo*max(smoothstep(.035,.005,p.y),smoothstep(.965,.995,p.y));}
 vec3 mk(vec2 p){if(uEo>.0&&(p.y<.012||p.y>.988))return texture(uEm,tallQ(p)).rgb;return texture(uM,p).rgb;}
 float figA(vec2 q){return uFo*smoothstep(.0,.16,min(q.x,1.-q.x))*smoothstep(.0,.09,q.y)*step(q.y,1.);}
-vec3 lay(vec2 p,int i,vec2 q,float fa){vec3 t=texture(uL,vec3(p,float(i))).rgb;if(fa>.003)t=mix(t,texture(uFg,vec3(q,float(i)),-.6).rgb,fa);float ta=tallA(p);if(ta>.003)t=mix(t,texture(uEx,vec3(tallQ(p),float(i))).rgb,ta);return t;}
+vec3 lay(vec2 p,int i,vec2 q,float fa){vec3 t=texture(uL,vec3(p,float(i))).rgb;if(fa>.003)t=mix(t,texture(uFg,vec3(q,float(i)),-.1).rgb,fa);float ta=tallA(p);if(ta>.003)t=mix(t,texture(uEx,vec3(tallQ(p),float(i))).rgb,ta);return t;}
 vec3 plate(vec2 p){vec3 c=vec3(0);vec2 q=figQ(p);float fa=figA(q);for(int i=0;i<uN;i++){if(((uPk>>i)&1)==1){vec3 k=uLt[i];if(k.x+k.y+k.z>.004)c+=RED*dot(dec(lay(p,i,q,fa)),k);continue;}if(uI[i]<.004)continue;c+=dec(lay(p,i,q,fa))*uI[i];}return c;}
 vec3 live(vec3 c,vec2 p,mat3 H,vec4 k,float occ,float md){vec3 q=H*vec3(p,1.);if(q.z==0.)return c;vec2 u=q.xy/q.z;if(u.x<0.||u.x>1.||u.y<0.||u.y>1.)return c;
   if(md>3.5){float i=texture(uV,vec3(u,k.x)).r;return mix(c,c*mix(1.,.03,i),occ*k.y);}

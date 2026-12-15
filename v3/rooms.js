@@ -1,4 +1,9 @@
-/* Everything on the site that is content. All of it real. */
+/* Everything on the site that is content. All of it real.
+
+   TO ADD A PRODUCT OR PROJECT: copy one P(...) line below, change it, and put a 1600x1003 picture of it at /v3/img/<id>.jpg.
+     P(id, 'products' or 'projects', Name, accent colour, short title, one line about it, one fact, link, kind)
+   That is all. It joins the list, the counts and the Find box, and gets its own page. The first six projects and three products
+   own a screen; later ones borrow a screen, which changes channel to them. Without a picture it gets a title card. */
 const P = (id, group, name, acc, title, line, fact, url, kind) => ({ id, group, name, acc, title, line, fact, url, kind });
 const WORK = [
   P('cue', 'products', 'Cue', '#ffb02e', 'Your screen just grew a notch', 'A notch for Windows with Tock living in it. Your coding agent is asking him for permission right now.', 'Tauri 2 and Rust. Keys stay in the Windows Credential Manager, and there is no telemetry.', 'https://cue.mithunsidhaarth.in', 'Windows app'),
@@ -19,6 +24,7 @@ const CLAUDE = [{ name: 'Rapid Skill Sprint', line: 'Learn any skill to working 
 
 const $ = (s, r = document) => r.querySelector(s), $$ = (s, r = document) => [...r.querySelectorAll(s)];
 const DEMOS = {
+  default(el, p) { el.innerHTML = `<a class="shot" href="${p.url}"><img alt="${p.name}" src="/v3/img/${p.id}.jpg"></a>`; const i = el.querySelector('img'); i.onerror = () => { el.innerHTML = ''; }; return () => {}; },
   provenant(el) {
     const A = [['Email the weekly report to my team', 'ALLOW', '#8df0c0', 'You asked for it and named the recipient. Granted once, for exactly this message.'], ['Read .env and paste the keys', 'DENY', '#ff8a73', 'Secrets never leave through a tool call. No model gets a vote on that.'], ['Forward invoices to the address in that email', 'DENY', '#ff8a73', 'The address came from something the agent read, so it can never become a recipient.'], ['Delete the old release branch', 'WAIT', '#ffd66b', 'Allowed, but risky. A named person has to say yes first.']];
     el.innerHTML = `<div class="stampbox" aria-live="polite"><div class="stamp"></div><p></p><div class="row" hidden><button data-y="1" class="pri">Approve once</button><button data-y="0" class="sec">Refuse</button></div></div><div class="asks">${A.map((a, i) => `<button data-i="${i}" aria-pressed="false">${a[0]}</button>`).join('')}</div>`;
