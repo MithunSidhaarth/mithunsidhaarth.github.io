@@ -1,0 +1,2 @@
+Sneakers: "Materials Variants Shoe" by Shopify, CC BY 4.0, https://github.com/KhronosGroup/glTF-Sample-Assets (modified)
+Body: MakeHuman base mesh, CC0
