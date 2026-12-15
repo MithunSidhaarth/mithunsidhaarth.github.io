@@ -55,7 +55,7 @@ uniform sampler2DArray uL,uV;uniform sampler2D uM,uWa,uFl;uniform int uN,uQ;unif
 vec3 dec(vec3 c){return c*c*4.;}
 uniform sampler2DArray uFg;uniform sampler2D uFm;uniform float uFo;
 // he has his own photograph, four times as dense as the room around him
-vec2 figQ(vec2 p){return(p-vec2(.44,.69))/vec2(.12,.31);}
+vec2 figQ(vec2 p){return(p-vec2(.41,.62))/vec2(.18,.38);}
 // held upright, a phone sees far above and below the plate: that part comes from a second, taller negative
 uniform sampler2DArray uEx;uniform sampler2D uEm;uniform float uEo;
 vec2 tallQ(vec2 p){return(p-vec2(.10,-.55))/vec2(.80,2.5);}
