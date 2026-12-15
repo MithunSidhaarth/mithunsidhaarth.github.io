@@ -33,9 +33,14 @@ const fs = require("fs");
 const path = require("path");
 
 const ROOT = path.resolve(__dirname, "..");
-const INDEX_PATH = path.join(ROOT, "index.html");
+// v3 has its own homepage at /index.html. Route pages are still built from the v2 app.
+const INDEX_PATH = path.join(ROOT, "v2", "index.html");
 const SITE_URL = "https://mithunsidhaarth.in";
 const CATEGORIES = ["projects", "blogs", "research"];
+
+// Where "Close" on a route page goes: the matching place on the v3 homepage.
+const ROOMS = new Set(["cue", "ravel", "adyu", "provenant", "aeris", "neuraspace", "nirvah", "outreachos"]);
+const backTo = (category, slug) => category !== "projects" ? "/#writings" : "/#" + (ROOMS.has(slug) ? slug : "projects");
 
 const CATEGORY_LABEL = { projects: "Projects", blogs: "Writing", research: "Research" };
 const CATEGORY_CRUMB = { projects: "projects", blogs: "writing", research: "research" };
@@ -80,7 +85,10 @@ function shortDesc(text, max = 158) {
 }
 
 function readIndexHtml() {
-  return fs.readFileSync(INDEX_PATH, "utf8");
+  // The v2 page itself is noindex with its own canonical; the route pages are not.
+  return fs.readFileSync(INDEX_PATH, "utf8")
+    .replace('content="noindex, follow"', 'content="index, follow"')
+    .replace('href="https://mithunsidhaarth.in/v2/"', 'href="https://mithunsidhaarth.in/"');
 }
 
 function extractDataObject(html) {
@@ -319,7 +327,7 @@ function buildPage(template, category, item, slug, rows) {
   // Tell the routing JS which item to auto-open. Inserted right before </head> —
   // a single, unambiguous anchor regardless of line-ending style (the source
   // file uses CRLF throughout, which broke a script-tag-text anchor here before).
-  const routeHint = `<script>window.__ROUTE__ = {category:"${category}", slug:"${slug}"};</script>\n`;
+  const routeHint = `<script>window.__ROUTE__ = {category:"${category}", slug:"${slug}"}; window.__BACK__ = "${backTo(category, slug)}";</script>\n`;
   if (!/<\/head>/.test(html)) {
     throw new Error("Could not find </head> in index.html to inject the route hint.");
   }
@@ -337,7 +345,6 @@ function main() {
   // every route page so the index travels with them.
   const navHtml = indexNavHtml(data, slugs);
   template = fillIndex(template, navHtml);
-  fs.writeFileSync(INDEX_PATH, template, "utf8");
 
   const today = new Date().toISOString().slice(0, 10);
   const routes = [{ loc: `${SITE_URL}/`, priority: "1.0" }];

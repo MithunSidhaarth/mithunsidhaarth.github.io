@@ -1085,7 +1085,7 @@ html.lenis, html.lenis body { height: auto; }
 .site-index a:hover{color:var(--hacker-red)}
 @media (max-width:760px){.site-index{grid-template-columns:1fr;gap:26px}.route-page{padding-top:104px}}
 </style>
-<script>window.__ROUTE__ = {category:"blogs", slug:"i-thought-i-had-more-time"};</script>
+<script>window.__ROUTE__ = {category:"blogs", slug:"i-thought-i-had-more-time"}; window.__BACK__ = "/#writings";</script>
 </head>
 <body class="dark">
 <div id="preloader" aria-hidden="true">
@@ -1136,7 +1136,7 @@ html.lenis, html.lenis body { height: auto; }
 <div id="cursor-dot"></div>
 
 <div id="torch"></div>
-<audio id="bg-music" src="music.mp3" loop preload="none"></audio>
+<audio id="bg-music" src="/music.mp3" loop preload="none"></audio>
 <div id="essay-peek" aria-hidden="true"><img alt=""></div>
 <div id="modal-overlay" data-lenis-prevent>
   <div id="modal-container">
@@ -2415,7 +2415,7 @@ document.addEventListener("click", e => {
     const b = e.target.closest("[data-cmd]"); if (b) { SFX.play("tick"); runInConsole(b.dataset.cmd); return; }
     if (e.target.closest("#term-drawer [data-close]")) closeConsole();
     if (e.target.closest("[data-open-console]")) { e.preventDefault(); openConsole(); }
-    if (e.target.closest("[data-resume]")) { e.preventDefault(); openModal("Resume", "resume.pdf"); }
+    if (e.target.closest("[data-resume]")) { e.preventDefault(); openModal("Resume", "/resume.pdf"); }
 });
 heroCmd.addEventListener("keydown", e => {
     if (e.key.length === 1 || e.key === "Backspace") SFX.play("tick");
@@ -2655,6 +2655,7 @@ function showStatusModal() {
     showOverlay();
 }
 function closeModal(pushUrl = true) {
+    if (pushUrl && window.__BACK__) { location.href = window.__BACK__; return; } // back to the v3 homepage
     if (modalOverlay.classList.contains("active")) SFX.play("close");
     modalOverlay.classList.remove("active");
     setTimeout(() => { modalOverlay.style.display = "none"; modalFrame.src = ""; }, 300);
@@ -2749,7 +2750,7 @@ ${p("writing")} Jump to essays\n${p("whoami")} About me\n${p("contact")} Get in 
   if(cmd==="blog" && selectedItem?.blog) return openModal(selectedItem.title, selectedItem.blog);
   if(cmd==="code" && selectedItem?.code) return openModal(selectedItem.title, selectedItem.code);
   if(cmd==="read" && selectedItem?.link) return openModal(selectedItem.title, selectedItem.link);
-  if(cmd==="resume") return openModal("Resume", "resume.pdf");
+  if(cmd==="resume") return openModal("Resume", "/resume.pdf");
   if(cmd==="theme"){ document.body.classList.toggle("dark"); return print("Theme switched."); }
   if(cmd==="clear"){ output.textContent=""; return; }
   if(cmd==="hack") {
