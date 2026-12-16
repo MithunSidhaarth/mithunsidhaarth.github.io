@@ -286,5 +286,5 @@ function draw(s) {
   u = post.u; gl.useProgram(post.p); tx(u.T, 0, scene.t); tx(u.B, 1, lo.t); tx(u.uFl, 2, vel.a.t); tx(u.Hl, 3, (bl[1] || bl[0]).t); gl.uniform2f(u.uRes, W, H); gl.uniform1f(u.uLeak, 0); gl.uniform1f(u.uUp, W < CW ? 1 : .3); gl.uniform1f(u.uWet, s.wet || 0); gl.uniform1f(u.uT, s.t); gl.uniform1f(u.uAsp, asp); gl.uniform1f(u.uE, s.exp); gl.uniform1f(u.uDim, s.dim); full(post, null, CW, CH);
 }
 cv.addEventListener('webglcontextlost', (e) => { e.preventDefault(); RE.classList.add('nogl'); });
-window.GL = { figure, get got() { return got; }, sim, draw, pace, calibrate, get info() { const e = gl.getExtension('WEBGL_debug_renderer_info'); return { CW, CH, W, H, rs, quick, fastK, gpu: e ? gl.getParameter(e.UNMASKED_RENDERER_WEBGL) : 'unknown' }; }, loadSet, sharpen, soften, drop, sets, putLive, bytes, makeAtlas, shape, shapes, H_of, homog, inv, N, R, G, rnd, PHONE, LW, LH };
+window.GL = { figure, tall, get got() { return got; }, sim, draw, pace, calibrate, get info() { const e = gl.getExtension('WEBGL_debug_renderer_info'); return { CW, CH, W, H, rs, quick, fastK, gpu: e ? gl.getParameter(e.UNMASKED_RENDERER_WEBGL) : 'unknown' }; }, loadSet, sharpen, soften, drop, sets, putLive, bytes, makeAtlas, shape, shapes, H_of, homog, inv, N, R, G, rnd, PHONE, LW, LH };
 })();
