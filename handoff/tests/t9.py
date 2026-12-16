@@ -1,0 +1,21 @@
+# real scrolling with a real clock, to catch snapping and navigation faults
+from playwright.sync_api import sync_playwright
+import s4
+pw=sync_playwright().start(); b=pw.chromium.launch(executable_path='/usr/bin/google-chrome',args=['--use-angle=swiftshader','--enable-unsafe-swiftshader','--ignore-gpu-blocklist','--no-sandbox'])
+p=b.new_context(viewport=dict(width=480,height=300)).new_page(); errs=[]; p.on('pageerror',lambda e:errs.append(str(e)))
+p.goto(s4.U); p.wait_for_timeout(2500)
+p.evaluate("()=>{GL.draw=()=>{};GL.sim=()=>{}}")
+st=lambda:p.evaluate("[__v3.cur,__v3.room,+(scrollY/innerHeight/1.5).toFixed(2),location.hash,__v3.boot,__v3.busy]")
+p.wait_for_timeout(6000); print('boot',st())
+p.mouse.move(240,150); p.mouse.wheel(0,200); p.wait_for_timeout(3500); print('wheel small',st())
+p.mouse.wheel(0,200); p.wait_for_timeout(3500); print('wheel again',st())
+p.mouse.wheel(0,-200); p.wait_for_timeout(3500); print('wheel back',st())
+p.evaluate("location.hash='skills'"); p.wait_for_timeout(5000); print('jump skills',st())
+p.evaluate("location.hash='cue'"); p.wait_for_timeout(9000); print('cue from skills',st())
+p.evaluate("history.back()"); p.wait_for_timeout(6000); print('back',st())
+p.evaluate("location.hash='adyu'"); p.wait_for_timeout(9000); print('adyu',st())
+p.keyboard.press('Escape'); p.wait_for_timeout(5000); print('esc',st())
+p.keyboard.press('ArrowDown'); p.wait_for_timeout(4000); print('down',st())
+p.evaluate("location.hash='contact'"); p.wait_for_timeout(200); p.evaluate("location.hash='writings'"); p.wait_for_timeout(8000); print('latest wins -> writings',st())
+p.keyboard.press('/'); p.wait_for_timeout(300); p.keyboard.type('prov'); p.keyboard.press('Enter'); p.wait_for_timeout(9000); print('find prov',st())
+print(errs[:5]); b.close()
