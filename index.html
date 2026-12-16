@@ -46,14 +46,14 @@
 }
 </script>
 <style>html{background:#000}#ldr{position:fixed;inset:0;z-index:99;background:#000;transition:opacity .25s}</style>
-<script src="/v3/corridor.js?v=24"></script>
+<script src="/v3/corridor.js?v=25"></script>
 <script>/* the corridor: the first thing that loads, and it walks at the pace of the real download */
 (function () { var q = location.hash; if ((q && q !== '#home') || window.__still) return; var again = false; try { again = !!sessionStorage.getItem('walked'); sessionStorage.setItem('walked', '1'); } catch (e) {} var d = document.createElement('div'); d.id = 'ldr'; document.documentElement.appendChild(d); LOADER.start(d, { base: '/v3/' }); window.__ldr = d; if (again && LOADER.state) LOADER.state.fast = true; })();</script>
-<script src="/v3/sound.js?v=24"></script>
+<script src="/v3/sound.js?v=25"></script>
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Anton&family=Host+Grotesk:wght@400;500;600;700&family=JetBrains+Mono:wght@500;700&display=swap">
-<link rel="stylesheet" href="/v3/style.css?v=24">
-<link rel="stylesheet" href="/v3/pages.css?v=24">
+<link rel="stylesheet" href="/v3/style.css?v=25">
+<link rel="stylesheet" href="/v3/pages.css?v=25">
 </head>
 <body class="boot">
 <canvas id="gl" aria-hidden="true"></canvas>
@@ -98,7 +98,7 @@
 </dialog>
 <nav class="vh" id="index" aria-label="All pages"><h2>Projects</h2><ul><li><a href="/projects/adyu/">Adyu</a></li><li><a href="/projects/aeris/">Aeris</a></li><li><a href="/projects/cue/">Cue</a></li><li><a href="/projects/neuraspace/">NeuraSpace</a></li><li><a href="/projects/nirvah/">Nirvah</a></li><li><a href="/projects/outreachos/">OutreachOS</a></li><li><a href="/projects/portfolio-console/">Portfolio Console</a></li><li><a href="/projects/provenant/">Provenant</a></li><li><a href="/projects/ravel/">Ravel</a></li></ul><h2>Writing</h2><ul><li><a href="/blogs/after-becoming-everyone/">after becoming everyone</a></li><li><a href="/blogs/before-i-forgive-god-part-i/">before i forgive god (part I)</a></li><li><a href="/blogs/did-i-love-her-once-before/">Did I Love Her Once Before ?</a></li><li><a href="/blogs/entry-15-7-2026/">entry - 15/7/2026</a></li><li><a href="/blogs/fed-on-time/">Fed On Time</a></li><li><a href="/blogs/god-tobacco-and-ash/">God, Tobacco and Ash</a></li><li><a href="/blogs/grief-is-just-perfume/">Grief Is Just Perfume</a></li><li><a href="/blogs/i-thought-i-had-more-time/">i thought i had more time..</a></li><li><a href="/blogs/just-one-more-day/">Just One More Day...</a></li><li><a href="/blogs/on-lighthouses/">On Lighthouses.</a></li><li><a href="/blogs/push-me-to-the-sidewalk/">Push Me To The Sidewalk</a></li><li><a href="/blogs/the-bus-never-came-again/">The Bus Never Came Again</a></li><li><a href="/blogs/what-if-god-is-forgetting-us/">What If God Is Forgetting Us?</a></li></ul><h2>Research</h2><ul><li><a href="/research/a-survey-of-malware-detection-using-deep-learning/">A Survey of Malware Detection Using Deep Learning</a></li></ul></nav>
 <noscript><style>#stage .w{position:static!important;opacity:1!important}</style></noscript>
-<script src="/v3/sets.js?v=24"></script><script src="/v3/gl.js?v=24"></script><script src="/v3/rooms.js?v=24"></script><script src="/v3/pages.js?v=24"></script><script src="/v3/app.js?v=24"></script>
+<script src="/v3/sets.js?v=25"></script><script src="/v3/gl.js?v=25"></script><script src="/v3/rooms.js?v=25"></script><script src="/v3/pages.js?v=25"></script><script src="/v3/app.js?v=25"></script>
 <!-- 3D model credits: /v3/CREDITS.txt -->
 </body>
 </html>
