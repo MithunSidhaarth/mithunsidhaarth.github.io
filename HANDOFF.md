@@ -29,7 +29,7 @@ Live: https://mithunsidhaarth.in (GitHub Pages, branch `main`). Working branch: 
 
 ## Left to do, in order
 1. Done: his head turns in all seven scenes.
-2. Done on desktop: the chair goes empty when the bus lights hit. On phones `img/tall/gone_*` (made by `heads2.sh`, then `UP=... tall_web.py gone`) removes his reflection below the chair too; if those files are missing, run them.
+2. Done: the chair goes empty when the bus lights hit, on desktop and phone.
 3. Time the main scene on an Intel laptop; the newest shader should be faster but has not been measured.
 4. Listen to every sound and balance it. It has only been measured, never heard.
 5. Test on a real phone, in Safari, and on the NVIDIA card.
