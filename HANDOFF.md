@@ -29,7 +29,7 @@ Live: https://mithunsidhaarth.in (GitHub Pages, branch `main`). Working branch: 
 
 ## Left to do, in order
 1. Done: his head turns in all seven scenes.
-2. Empty chair at the end of Contact. The code is done (`GL.gone`, `S.gone`). It needs `img/fig/gone_{sky,board,caret,clock,front}.jpg` and `gone_mask.webp`, and the same names in `img/tall/`, rendered with `NOBOY=1`. Without them he simply stays seated.
+2. Done on desktop: the chair goes empty when the bus lights hit. On phones `img/tall/gone_*` (made by `heads2.sh`, then `UP=... tall_web.py gone`) removes his reflection below the chair too; if those files are missing, run them.
 3. Time the main scene on an Intel laptop; the newest shader should be faster but has not been measured.
 4. Listen to every sound and balance it. It has only been measured, never heard.
 5. Test on a real phone, in Safari, and on the NVIDIA card.
@@ -40,6 +40,9 @@ Live: https://mithunsidhaarth.in (GitHub Pages, branch `main`). Working branch: 
 - Nirvah: the resume says donor matching was built; the repo says location matching was not. Which is right?
 - Is "just one more day..." fine on a site recruiters read? Should the two newer essays be added?
 - Is it fine that the Contact finale turns "The Bus Never Came Again" into "The Bus Came"?
+
+## Nirvah repo (not started, nothing changed)
+Nine commits (`6c316ef` to `e5901c8`, the last nine on `main`) need new messages, and `backend/db/nirvah.sqlite`, `-wal` and `-shm` must leave the last commit and history (add `*.sqlite*` to `.gitignore`). No code uses them. It needs a force push, so keep a backup first.
 
 ## Credits
 Sneakers: "Materials Variants Shoe" by Shopify, CC BY 4.0 (modified). Body: MakeHuman, CC0. Keep `/v3/CREDITS.txt`.

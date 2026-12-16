@@ -61,7 +61,7 @@ uniform highp sampler2DArray uHd;uniform vec4 uHb;uniform vec2 uHy;uniform vec4 
 vec2 alive(vec2 p){if(uFo<.5)return p;float x=p.x-.5,w=smoothstep(.858,.725,p.y)*smoothstep(.645,.69,p.y)*smoothstep(.066,.040,abs(x));return p+vec2(-x*.020*uAl.x-uAl.y*smoothstep(.86,.70,p.y),uAl.x*.00115)*w;}
 vec2 headQ(vec2 p){vec2 h=(p-uHb.xy)/uHb.zw;h.y+=uAl.z*.055*smoothstep(.95,.1,h.y);return h;}
 uniform vec3 uLod; // which copy of him, his head and the tall negative fits this screen: worked out once a frame, so a depth edge never drops to a blurrier one
-float headA(vec2 h){return uHy.y*smoothstep(0.,.10,min(h.x,1.-h.x))*smoothstep(0.,.07,h.y)*smoothstep(1.,.90,h.y);}
+float headA(vec2 h){return uHy.y*(1.-uGk)*smoothstep(0.,.10,min(h.x,1.-h.x))*smoothstep(0.,.07,h.y)*smoothstep(1.,.90,h.y);}
 vec3 headT(vec2 h,float l){float f=floor(uHy.x),k=smoothstep(.15,.85,uHy.x-f);vec3 a=textureLod(uHd,vec3(h,l*25.+f),uLod.y).rgb;return k>.002?mix(a,textureLod(uHd,vec3(h,l*25.+min(f+1.,24.)),uLod.y).rgb,k):a;}
 // he has his own photograph, four times as dense as the room around him
 vec2 figQ(vec2 p){return(p-vec2(.41,.62))/vec2(.18,.38);}
@@ -86,7 +86,7 @@ void main(){
   vec2 s=vec2(v.x,1.-v.y);vec2 fl=texture(uFl,v).xy;vec2 p=(s-uOff)/uSize;p-=fl*vec2(1,-1)*.0016;
   vec2 hq=(p-vec2(.5,.80))*vec2(1.6,1.);vec2 hd=(uMs-.5)*vec2(-.030,-.012)*uPar*smoothstep(.13,.34,length(hq));vec2 p0=p;vec3 m=mkS(p);                                  // your head moves, so the place does: near things one way, far things the other, him not at all
   for(int i=0;i<3;i++){float zz=mix(max(m.g*160.,6.),34.,smoothstep(.2,.8,m.r));vec2 np=p0+hd*(1.-10./zz);vec3 m2=mkS(np);p=np;m=m2;}m=mk(p);
-  vec2 pal=alive(p),fqq=figQ(pal),hq0=headQ(pal);float fa0=figA(fqq),ha0=headA(hq0)*(1.-uGk),hal=0.;if(fa0>.5)m.rg=uGk>.5?textureLod(uGm,fqq,uLod.x).rg:textureLod(uFm,fqq,uLod.x).rg;if(ha0>.01){hal=headT(hq0,float(uN)).r*ha0;m.r*=1.-hal;m.g=mix(m.g,.062,hal);}float w=smoothstep(.35,.65,m.r),dz=m.g*160.;
+  vec2 pal=alive(p),fqq=figQ(pal),hq0=headQ(pal);float fa0=figA(fqq),ha0=headA(hq0),hal=0.;if(fa0>.5)m.rg=uGk>.5?textureLod(uGm,fqq,uLod.x).rg:textureLod(uFm,fqq,uLod.x).rg;if(ha0>.01){hal=headT(hq0,float(uN)).r*ha0;m.r*=1.-hal;m.g=mix(m.g,.062,hal);}float w=smoothstep(.35,.65,m.r),dz=m.g*160.;
   vec3 c;
   if(w>.01){
     vec3 d=ray(p);float tt=2.1/max(-d.z,.004);vec2 g=vec2(0.,-34.)+d.xy*tt;float far=tt;vec2 u=vec2(g.x/28.+.5,(g.y+33.)/28.);vec2 n=vec2(0);float hh=0.;
