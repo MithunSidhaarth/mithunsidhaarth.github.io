@@ -22,6 +22,8 @@ Live: https://mithunsidhaarth.in (GitHub Pages, branch `main`). Working branch: 
 - `img/`: 4K plates. `img/m/`: lighter plates. `img/fig/`: close-ups of him. `img/head/`: 25 head angles per scene. `img/tall/`: upright phone views.
 - `/essays` live under `/v3/essays/`. `/quick/`: 20-second page.
 
+- Small behaviours in `app.js`: `NAP` (lights go out after 20 idle seconds), `left()`/`again()` (after the Contact ending), `VB` (the word beside the pointer), tab title when hidden. `404.html` uses `/v3/lost/`.
+
 ## Source and tools in /handoff/
 - `build_site.py` turned a source folder (same files, with `img/` paths instead of `/v3/img/`) into this repo, and `ship.sh VERSION "message"` published it. Their paths point at the old workspace, so change them first. You can also edit `/v3/` directly and raise every `?v=` number in `index.html`.
 - `render/`: Blender scene scripts (`s_*.py`), `head_web.py`, `person_web.py`, `tall_web.py`, `bakein.py`. `boy/`: the figure. `corridor/`: film script. `sound/`: sound synthesis. `tests/`: Playwright checks (`t9.py` is navigation).
