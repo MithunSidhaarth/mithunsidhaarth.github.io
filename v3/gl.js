@@ -219,13 +219,13 @@ let W = 0, H = 0, CW = 0, CH = 0, rs = 1, sa, sb, sc, bl = [], SPT = 0; const DQ
 const build = (w, h) => { const o = { W: w, H: h, sa: target(w, h), sb: target(w, h), sc: target(w, h), bl: [] }; let a = w >> 1, b = h >> 1; for (let i = 0; i < 6 && b > 8; i++) { o.bl.push(target(a, b)); a >>= 1; b >>= 1; } o.bl.forEach((t) => { t.u = target(t.w, t.h); }); o.n = o.bl.length; return o; };
 const scrap = (o) => { if (o) { [o.sa, o.sb, o.sc, ...o.bl, ...o.bl.map((t) => t.u)].forEach(free); } };
 const use = (i) => { const o = sz[i]; W = o.W; H = o.H; sa = o.sa; sb = o.sb; sc = o.sc; bl = o.bl; SPT = o.n; };
-let fastK = 1, moveK = .8; // moveK: how sharp the picture stays while two worlds are drawn at once
+let fastK = 1, moveK = .72; // moveK: how sharp the picture stays while two worlds are drawn at once
 function size(force) { const cap = Math.min(1, Math.sqrt(4.6e6 / (innerWidth * innerHeight * DQ * DQ))), w = Math.round(innerWidth * DQ * cap), h = Math.round(innerHeight * DQ * cap); if (w === CW && h === CH && !force) return; if (w !== CW || h !== CH) { cv.width = CW = w; cv.height = CH = h; } sz.forEach(scrap); sz[0] = build(Math.round(w * rs), Math.round(h * rs)); fastK = quick ? 1 : moveK; sz[1] = fastK < 1 ? build(Math.round(w * rs * fastK), Math.round(h * rs * fastK)) : null; use(0); }
 let quick = false, slow = 0, good = 0;
 addEventListener('resize', () => size()); size();
 const wait1 = new Uint8Array(4), flush = () => { gl.bindFramebuffer(gl.FRAMEBUFFER, null); gl.readPixels(0, 0, 1, 1, gl.RGBA, gl.UNSIGNED_BYTE, wait1); };
 /* a quarter-second speed test while the hall is still dark, so every machine gets the sharpest picture it can hold at speed */
-function calibrate(s) { const run = (n) => { flush(); const t = performance.now(); for (let i = 0; i < n; i++) draw(s); flush(); return (performance.now() - t) / n; }; run(4); let ms = 1e9; const t0 = performance.now(); for (let i = 0; i < 5 && performance.now() - t0 < 420; i++) ms = Math.min(ms, run(2)); quick = ms < 6; rs = ms > 17 ? Math.max(.72, Math.sqrt(17 / ms)) : 1; moveK = Math.min(.8, Math.max(.6, Math.sqrt(8.5 / (ms * rs * rs)))); size(true); return { ms, rs }; }
+function calibrate(s) { const run = (n) => { flush(); const t = performance.now(); for (let i = 0; i < n; i++) draw(s); flush(); return (performance.now() - t) / n; }; run(4); let ms = 1e9; const t0 = performance.now(); for (let i = 0; i < 5 && performance.now() - t0 < 420; i++) ms = Math.min(ms, run(2)); quick = ms < 6; rs = ms > 17 ? Math.max(.72, Math.sqrt(17 / ms)) : 1; moveK = Math.min(.8, Math.max(.6, Math.sqrt(5.5 / (ms * rs * rs)))); size(true); return { ms, rs }; }
 /* sharpness wins over speed: only give pixels up after a full second of real trouble, and take them back when there is room */
 function pace(ms) { if (ms > 160 || document.hidden) { slow = 0; return; } slow = ms > 31 ? slow + 1 : Math.max(0, slow - 1); good = ms < 18.5 ? good + 1 : Math.max(0, good - 2); if (slow > 36 && rs > .66) { rs = Math.max(.66, rs * .9); slow = 0; good = -1200; size(true); } else if (good > 300 && rs < 1) { rs = Math.min(1, rs * 1.1); good = -200; size(true); } }
 

@@ -30,7 +30,7 @@ Live: https://mithunsidhaarth.in (GitHub Pages, branch `main`). Working branch: 
 ## Left to do, in order
 1. Done: his head turns in all seven scenes.
 2. Done: the chair goes empty when the bus lights hit, on desktop and phone.
-3. Time the main scene on an Intel laptop; the newest shader should be faster but has not been measured.
+3. Done: timed on an Intel UHD laptop at 1280x960. Standing still 11 ms a frame; scene changes 31 ms at full sharpness, so they draw at 60 to 80 percent (`moveK` in `gl.js`). The plate layers are the main remaining cost; compressed textures would be the next big gain.
 4. Listen to every sound and balance it. It has only been measured, never heard.
 5. Test on a real phone, in Safari, and on the NVIDIA card.
 6. Reduce first-load weight, add private analytics, then submit to Awwwards.
