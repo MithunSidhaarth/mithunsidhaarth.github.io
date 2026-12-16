@@ -28,7 +28,7 @@ Live: https://mithunsidhaarth.in (GitHub Pages, branch `main`). Working branch: 
 - Not in the repo: the raw EXR renders and downloaded 3D assets. The scripts need those assets again to re-render.
 
 ## Left to do, in order
-1. Head turning for Contributions (`tv`) and Contact (`end`): run `heads.sh`, then `head_web.py tv` and `head_web.py end`. Until then his head stays straight there.
+1. Done: his head turns in all seven scenes.
 2. Empty chair at the end of Contact. The code is done (`GL.gone`, `S.gone`). It needs `img/fig/gone_{sky,board,caret,clock,front}.jpg` and `gone_mask.webp`, and the same names in `img/tall/`, rendered with `NOBOY=1`. Without them he simply stays seated.
 3. Time the main scene on an Intel laptop; the newest shader should be faster but has not been measured.
 4. Listen to every sound and balance it. It has only been measured, never heard.
