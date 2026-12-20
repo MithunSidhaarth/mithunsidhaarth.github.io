@@ -45,6 +45,19 @@ const backTo = (category, slug) => category !== "projects" ? "/#writings" : "/#"
 const CATEGORY_LABEL = { projects: "Projects", blogs: "Writing", research: "Research" };
 const CATEGORY_CRUMB = { projects: "projects", blogs: "writing", research: "research" };
 const KICKER = { projects: "Project", blogs: "Blog post", research: "Research" };
+/** One line per project, for link previews: the title carries the name, this is the sentence under it. */
+const PROJECT_LINES = {
+  provenant: "A firewall between AI agents and their tools: all 231 scripted attacks contained, none of 53 legitimate actions blocked.",
+  cue: "A notch for Windows in Rust that eleven coding agents plug into. No telemetry.",
+  adyu: "An email signature studio: 431 designs, installs into Gmail in one click.",
+  ravel: "Close any tab without losing your place. A local-only Chrome extension, MIT.",
+  aeris: "Compares two satellite passes and shows what changed on the ground.",
+  neuraspace: "A particle-driven spatial interface, built in React.",
+  nirvah: "Connects donors with NGOs and follows each donation the whole way.",
+  outreachos: "A self-hosted outreach CRM: it writes the drafts, you decide what leaves.",
+  "portfolio-console": "MithunOS v2, a portfolio you could type into."
+};
+
 const MORE_LABEL = {
   projects: "More projects",
   blogs: "More writing",
@@ -276,7 +289,10 @@ function buildPage(template, category, item, slug, rows) {
   const url = routeUrl(category, slug);
   const title = `${item.title} — Mithun Sidhaarth`;
   const kicker = KICKER[category] || category;
-  const description = shortDesc(item.desc) || `${kicker}: ${item.title} — by Mithun Sidhaarth.`;
+  const description =
+    (category === "projects" && PROJECT_LINES[slug]) ||
+    shortDesc(item.desc) ||
+    `${kicker}: ${item.title} — by Mithun Sidhaarth.`;
 
   let html = template;
 
@@ -347,7 +363,10 @@ function main() {
   template = fillIndex(template, navHtml);
 
   const today = new Date().toISOString().slice(0, 10);
-  const routes = [{ loc: `${SITE_URL}/`, priority: "1.0" }];
+  const routes = [
+    { loc: `${SITE_URL}/`, priority: "1.0" },
+    { loc: `${SITE_URL}/quick/`, priority: "0.9" }
+  ];
   let written = 0;
 
   for (const category of CATEGORIES) {
