@@ -50,6 +50,7 @@ const PROJECT_LINES = {
   provenant: "A firewall between AI agents and their tools: all 231 scripted attacks contained, none of 53 legitimate actions blocked.",
   cue: "A notch for Windows in Rust that eleven coding agents plug into. No telemetry.",
   adyu: "An email signature studio: 431 designs, installs into Gmail in one click.",
+  tara: "An app drawer for Windows that sits behind your windows. Press Alt and Space, type a few letters, press Enter. Early pre-release.",
   ravel: "Close any tab without losing your place. A local-only Chrome extension, MIT.",
   aeris: "Compares two satellite passes and shows what changed on the ground.",
   neuraspace: "A particle-driven spatial interface, built in React.",
